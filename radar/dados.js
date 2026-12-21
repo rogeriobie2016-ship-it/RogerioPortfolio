@@ -1,4 +1,4 @@
-/* Radar de oportunidades: os dados da página radar.html.
+/* Radar de oportunidades: os dados da página rogeriobie.site/radar/
    Pra atualizar uma edição, mexe só neste arquivo.
    - prazos: data com hora e fuso (-03:00 é Brasília). Com dois prazos, a página mostra o próximo que ainda não passou.
    - prazo "varia" ou "continuo" pra quando não existe uma data única.
@@ -6,6 +6,8 @@
 window.RADAR = {
   edicao: "Edição 1, dezembro de 2026",
   conferido: "21 de dezembro de 2026",
+  // Vídeos da série, do mais novo pro mais antigo. Os arquivos ficam em radar/videos/ (tem um LEIA-ME lá).
+  videos: [],
   itens: [
     {
       id: "impa-tech", sigla: "IMPA Tech", nome: "IMPA Tech", frente: "olimpiada", nivel: ["graduacao"],
