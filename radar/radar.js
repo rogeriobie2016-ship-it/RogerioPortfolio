@@ -1,13 +1,13 @@
-/* Radar de oportunidades: monta a lista e o radar a partir de radar-data.js.
-   Pra simular outra data: radar.html?hoje=2027-01-05 */
+/* Radar de oportunidades: monta a lista e o radar a partir de dados.js.
+   Pra simular outra data: /radar/?hoje=2027-01-05 */
 {
   const R = window.RADAR, $ = (s) => document.querySelector(s);
   const FRENTES = {
-    fora: ["Estudar fora", "#00c9c8"], olimpiada: ["Medalha de olimpíada", "#f58a33"],
-    brasil: ["Bolsa no Brasil", "#f8a8c8"], edital: ["Pesquisa e editais", "#fdc13f"],
+    fora: ["Estudar fora", "blue"], olimpiada: ["Medalha de olimpíada", "yellow"],
+    brasil: ["Bolsa no Brasil", "red"], edital: ["Pesquisa e editais", "lime"],
   };
   const NIVEIS = { medio: "Ensino médio", graduacao: "Graduação", pos: "Mestrado ou mais", instituicao: "Instituição" };
-  const URL_BASE = "https://rogeriobie.site/radar.html";
+  const URL_BASE = "https://rogeriobie.site/radar/";
   const DIA = 864e5, FUSO = "America/Sao_Paulo";
   const sim = new URLSearchParams(location.search).get("hoje");
   const agora = () => (/^\d{4}-\d\d-\d\d$/.test(sim || "") ? new Date(sim + "T09:00:00-03:00") : new Date());
@@ -39,7 +39,7 @@
     // Evento de dia inteiro na data do prazo, com o link oficial dentro.
     const ini = ymd(s.data).replaceAll("-", ""), fim = new Date(Date.parse(ymd(s.data)) + DIA).toISOString().slice(0, 10).replaceAll("-", "");
     const q = new URLSearchParams({ action: "TEMPLATE", text: `Prazo: ${o.nome}`, dates: `${ini}/${fim}`, details: `${s.p.rotulo}${s.p.hora ? `, até ${s.p.hora}` : ""}. ${o.link}` });
-    return `<a class="btn borda" href="${esc("https://calendar.google.com/calendar/render?" + q)}" target="_blank" rel="noopener">Pôr na agenda</a>`;
+    return `<a class="rd-btn" href="${esc("https://calendar.google.com/calendar/render?" + q)}" target="_blank" rel="noopener">Pôr na agenda</a>`;
   }
 
   function cartao(o) {
@@ -48,19 +48,20 @@
     const prazos = o.prazos
       ? o.prazos.map((p) => `<li${new Date(p.data) < agora() ? ' class="foi"' : ""}><b>${longa(new Date(p.data))}</b> ${esc(p.rotulo)}${p.hora ? `, até ${esc(p.hora)}` : ""}</li>`).join("")
       : `<li><b>${esc(o.rotuloPrazo)}</b></li>`;
-    return `<details class="item ${s.tipo}" id="${o.id}" style="--c:${cor}">
+    const dia = s.data ? curta(s.data).split(" ") : null;
+    return `<details class="rd-item ${s.tipo}" id="${o.id}" style="--c:var(--${cor})">
       <summary>
-        <span class="selo" aria-hidden="true">${esc(o.sigla)}</span>
-        <span class="nome"><span class="linha"><span class="status">${esc(s.txt)}</span><span class="quando">${esc(quando)}</span></span><h3>${esc(o.nome)}</h3><span class="resumo">${esc(o.resumo)}</span></span>
-        <span class="valor">${esc(o.destaque)}</span>
-        <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="rd-dia" aria-hidden="true">${dia ? `<b>${dia[0]}</b>${dia[1]}` : `<i>${o.prazo === "varia" ? "data varia" : "sem data"}</i>`}</span>
+        <span class="rd-nome"><span class="rd-linha"><span class="rd-status">${esc(s.txt)}</span><span>${esc(quando)}</span></span><h3>${esc(o.nome)}</h3><span class="rd-resumo">${esc(o.resumo)}</span></span>
+        <span class="rd-valor">${esc(o.destaque)}</span>
+        <span class="rd-mais" aria-hidden="true"></span>
       </summary>
-      <div class="ficha">
-        <div class="colunas">${lista("O que dá", o.da)}${lista("Quem pode", o.quem)}${lista("Como se inscrever", o.passos, "ol")}</div>
-        <p class="atencao"><b>Se liga:</b> ${esc(o.atencao)}</p>
-        <div class="datas"><h4>${o.prazos?.length > 1 ? "Prazos" : "Prazo"}</h4><ul>${prazos}</ul><span class="frente">${frente}, ${o.nivel.map((n) => NIVEIS[n].toLowerCase()).join(" e ")}</span></div>
-        <div class="acoes"><a class="btn laranja" href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.botao || "Ir pro site oficial")}</a>${agenda(o, s)}<a class="btn borda" href="${esc(zap(`${o.nome}: ${o.resumo}`, `${URL_BASE}#${o.id}`))}" target="_blank" rel="noopener">Mandar pra alguém</a></div>
-        ${o.docs.length ? `<p class="docs">${o.docs.map(([t, u]) => `<a href="${esc(u)}"${alvo(u)}>${esc(t)}</a>`).join("")}</p>` : ""}
+      <div class="rd-ficha">
+        <div class="rd-colunas">${lista("O que dá", o.da)}${lista("Quem pode", o.quem)}${lista("Como se inscrever", o.passos, "ol")}</div>
+        <p class="rd-atencao"><b>Se liga:</b> ${esc(o.atencao)}</p>
+        <div class="rd-datas"><h4>${o.prazos?.length > 1 ? "Prazos" : "Prazo"}</h4><ul>${prazos}</ul><span class="rd-frente">${frente}, ${o.nivel.map((n) => NIVEIS[n].toLowerCase()).join(" e ")}</span></div>
+        <div class="rd-acoes"><a class="rd-btn cheio" href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.botao || "Ir pro site oficial")}</a>${agenda(o, s)}<a class="rd-btn" href="${esc(zap(`${o.nome}: ${o.resumo}`, `${URL_BASE}#${o.id}`))}" target="_blank" rel="noopener">Mandar pra alguém</a></div>
+        ${o.docs.length ? `<p class="rd-docs">${o.docs.map(([t, u]) => `<a href="${esc(u)}"${alvo(u)}>${esc(t)}</a>`).join("")}</p>` : ""}
       </div>
     </details>`;
   }
@@ -72,10 +73,14 @@
 
   $("#edicao").textContent = R.edicao;
   $("#conferido").textContent = R.conferido;
-  $("#contagem").textContent = `Ver as ${vivos.length} abertas`;
+  $("#contagem").textContent = `${vivos.length} abertas agora`;
   $("#mandar").href = zap("Olha esse radar de bolsas, vagas olímpicas e editais:", URL_BASE);
   $("#itens").innerHTML = vivos.map(cartao).join("");
   $("#itens-fechados").innerHTML = mortos.map(cartao).join("");
+
+  // Vídeos: a seção só aparece quando dados.js tem algum.
+  $("#videos").hidden = !R.videos.length;
+  $("#lista-videos").innerHTML = R.videos.map((v) => `<figure><video controls playsinline preload="none" poster="videos/${esc(v.capa)}" src="videos/${esc(v.arquivo)}"></video><figcaption><b>${esc(v.titulo)}</b><span>${esc(v.data)}</span></figcaption></figure>`).join("");
 
   // Filtros: só aparece opção que tem item.
   const grupo = (chave, nome, todos, ops) => `<div role="group" aria-label="${nome}">${[["", todos], ...ops].map(([v, t]) => `<button type="button" data-g="${chave}" data-v="${v}" aria-pressed="${v === ""}">${t}</button>`).join("")}</div>`;
@@ -104,15 +109,14 @@
     const r = raio(o);
     if (r == null) return "";
     const a = ((i + 0.5) / ordem.length) * 2 * Math.PI - Math.PI / 2, x = r * Math.cos(a), y = r * Math.sin(a), esq = x < -4, topo = i === 0;
-    return `<a href="#${o.id}" class="${o.s.tipo}" aria-label="${esc(`${o.nome}, ${o.s.txt}`)}"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle class="pulso" cx="${x}" cy="${y}" r="8" fill="${FRENTES[o.frente][1]}"/><circle cx="${x}" cy="${y}" r="8" fill="${FRENTES[o.frente][1]}"/><text x="${topo ? x : x + (esq ? -13 : 13)}" y="${topo ? y - 14 : y + 5}" text-anchor="${topo ? "middle" : esq ? "end" : "start"}">${esc(o.sigla)}</text></a>`;
+    return `<a href="#${o.id}" class="${o.s.tipo}" aria-label="${esc(`${o.nome}, ${o.s.txt}`)}"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle class="pulso" cx="${x}" cy="${y}" r="8" style="fill:var(--${FRENTES[o.frente][1]})"/><circle cx="${x}" cy="${y}" r="8" class="ponto" style="fill:var(--${FRENTES[o.frente][1]})"/><text x="${topo ? x : x + (esq ? -13 : 13)}" y="${topo ? y - 14 : y + 5}" text-anchor="${topo ? "middle" : esq ? "end" : "start"}">${esc(o.sigla)}</text></a>`;
   }).join("");
   const anel = (d, t) => { const r = 34 + 150 * Math.sqrt(d / 60); return `<circle r="${r}" class="anel"/><text class="escala" x="${-r * 0.465}" y="${-r * 0.885 + 4}" text-anchor="middle">${t}</text>`; };
-  $("#tela").innerHTML = `<defs><linearGradient id="feixe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00c9c8" stop-opacity="0"/><stop offset="1" stop-color="#00c9c8" stop-opacity=".42"/></linearGradient></defs>
-    <circle r="205" class="disco"/>${anel(7, "7 dias")}${anel(21, "21 dias")}${anel(45, "45 dias")}
-    <g class="giro"><path d="M0 0 145-145A205 205 0 0 1 205 0Z" fill="url(#feixe)"/><path d="M0 0H205" stroke="#3ee8e6" stroke-width="2"/></g>
-    <circle r="22" fill="#fdc13f"/><text class="hoje" y="4.5" text-anchor="middle">Hoje</text>${pontos}`;
+  $("#tela").innerHTML = `<circle r="205" class="disco"/>${anel(7, "7 dias")}${anel(21, "21 dias")}${anel(45, "45 dias")}
+    <g class="giro"><path d="M0 0 145-145A205 205 0 0 1 205 0Z"/><path class="fio" d="M0 0H205"/></g>
+    <circle r="22" class="centro"/><text class="hoje" y="4.5" text-anchor="middle">Hoje</text>${pontos}`;
 
-  // Link direto (radar.html#eiffel) abre a ficha certa, mesmo com filtro ligado.
+  // Link direto (/radar/#eiffel) abre a ficha certa, mesmo com filtro ligado.
   function abrir() {
     const el = location.hash && document.getElementById(location.hash.slice(1));
     if (!el || !el.matches("details")) return;
@@ -123,10 +127,6 @@
   addEventListener("hashchange", abrir);
   $("#tela").addEventListener("click", (e) => { const a = e.target.closest("a"); if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); abrir(); } });
   abrir();
-
-  $("#tema").addEventListener("click", () => {
-    const h = document.documentElement, escuro = h.dataset.theme ? h.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    h.dataset.theme = escuro ? "light" : "dark";
-    try { localStorage.setItem("radar-tema", h.dataset.theme); } catch (e) { /* navegador sem armazenamento */ }
-  });
+  // As fontes mudam a altura da página: rola de novo quando tudo carregou.
+  addEventListener("load", () => document.fonts.ready.then(() => { abrir(); }));
 }

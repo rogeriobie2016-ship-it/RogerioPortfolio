@@ -13,7 +13,7 @@ research.html   research
 press.html      press
 feed.html       feed
 game.html       game
-radar.html      opportunity radar, in Portuguese (weekly data: assets/js/radar-data.js)
+radar/          opportunity radar, in Portuguese: weekly data in dados.js, videos in videos/
 assets/         css, js, fonts, images, video, resume PDF
 img/            project stills
 media/          feed videos and posters
