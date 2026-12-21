@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radar de oportunidades · Rogério Bié</title>
-<meta name="description" content="Bolsas pra estudar fora, vagas pra medalhista de olimpíada e editais de financiamento. Prazo, valor, quem pode e o link de cada um.">
+<meta name="description" content="Bolsas pra estudar fora, vagas pra medalhista, editais e mais de 180 olimpíadas e programas. Prazo, valor, quem pode e o link de cada um.">
 <link rel="canonical" href="https://rogeriobie.site/radar/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -54,11 +54,11 @@
       <h1>Radar de <mark class="m-l">oportunidades</mark></h1>
       <p class="lede">Bolsa pra estudar fora, vaga pra quem tem medalha e edital de financiamento. Prazo, valor, quem pode e o link de cada um, tudo num canto só. Simbora!</p>
       <p class="rd-en" data-pt="">This list is in Portuguese, for students and researchers in Brazil.</p>
-      <div class="rd-acoes"><a class="rd-btn cheio" href="#lista">Ver o que tá aberto</a><a class="rd-btn" href="https://www.instagram.com/roger_bie.mp3/" target="_blank" rel="noopener">Seguir no Instagram</a></div>
+      <div class="rd-acoes"><a class="rd-btn cheio" href="#lista">Ver o que tá aberto</a><a class="rd-btn" href="#olimpiadas">Buscar olimpíada</a><a class="rd-btn" href="https://www.instagram.com/roger_bie.mp3/" target="_blank" rel="noopener">Seguir no Instagram</a></div>
     </div>
     <figure class="rd-radar">
       <svg id="tela" viewBox="-230 -210 460 420" role="group" aria-label="Radar dos prazos: cada ponto é uma oportunidade"></svg>
-      <figcaption>Quanto mais perto do centro, menos tempo falta. Toca num ponto pra abrir.</figcaption>
+      <figcaption>As do vídeo. Quanto mais perto do centro, menos tempo falta. Toca numa logo pra abrir.</figcaption>
     </figure>
   </div>
 </section>
@@ -75,7 +75,16 @@
   <div id="itens"></div>
   <div id="fechadas" hidden><h2 class="display sm">Já fecharam</h2><p class="rd-total">Perdeu essa? Muita seleção volta todo ano. Entra no site oficial e fica de olho.</p><div id="itens-fechados"></div></div>
   <noscript><p>Esta página precisa de JavaScript pra mostrar a lista.</p></noscript>
-  <p class="rd-nota">Informações conferidas em <span id="conferido"></span>. Edital muda: antes de se inscrever, confirma tudo no site oficial. Esta página não tem ligação com as instituições citadas. <a id="mandar" target="_blank" rel="noopener">Mandar a página no WhatsApp</a></p>
+</section>
+
+<section class="band wrap" id="olimpiadas">
+  <div class="band-head"><div><h2 class="display">Radar das <mark class="m-y">olimpíadas</mark></h2></div><p>Olimpíadas, feiras e programas pra quem tá na escola: <span id="oli-n"></span> no total. Medalha abre porta em universidade, então vale começar cedo.</p></div>
+  <div class="oli-filtros" id="oli-filtros"></div>
+  <p class="rd-total" id="oli-total" role="status"></p>
+  <div class="oli-grade" id="oli-lista"></div>
+  <button class="rd-btn oli-mais" id="oli-mais" type="button">Mostrar mais</button>
+  <p class="rd-nota">As datas das olimpíadas são de novembro de 2026. Muita edição de 2027 ainda não saiu, então confere no site oficial.</p>
+  <p class="rd-nota">Bolsas e editais conferidos em <span id="conferido"></span>. Edital muda: antes de se inscrever, confirma tudo no site oficial. Esta página não tem ligação com as instituições citadas, e as logos são de cada uma delas. <a id="mandar" target="_blank" rel="noopener">Mandar a página no WhatsApp</a></p>
 </section>
 </main>
 <footer class="x-foot" id="contact">
@@ -96,6 +105,7 @@
 <script src="../assets/js/chrome.js"></script>
 <script src="../assets/js/v18.js"></script>
 <script src="dados.js"></script>
+<script src="olimpiadas.js"></script>
 <script src="radar.js"></script>
 </body>
 </html>
