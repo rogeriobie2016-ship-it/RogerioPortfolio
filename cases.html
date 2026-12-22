@@ -1270,7 +1270,7 @@ const P=[
  n:["4 flights","orbit, flyby, plunge, hover"],img:[["flight-1"],["flight-2"]],tags:["WebGL2","RayTracing","WebXR","Astrophysics"],
  logline:"A real-time flight around Q-1, a quasar's black hole, fed by a disk of gas hotter than the Sun, with twin jets along its spin axis. Inspired by NASA's black hole flight visualizations.",
  did:["Built a WebGL2 ray tracer for a non-rotating black hole: gravitational lensing, photon ring, accretion disk, Doppler shift and jets","Designed four scenarios with live telemetry, including the time dilation between your clock and a far clock","Added 360 drag, an all-sky map, phone gyro and WebXR"],
- links:[["Start the flight","https://rogeriobie2016-ship-it.github.io/quasar-lab-site/flight.html"]]},
+ links:[["Start the flight","https://rogeriobie.site/quasar-flight/"]]},
 {id:"acoplamento",t:"Acoplamento XR",y:"2026",s:2026.83,f:["xr"],
  role:"Creator",where:"WebXR · Earth to Moon",
  d:"Pilot a spacecraft through rendezvous and docking on real orbital mechanics: a station in low orbit, a cislunar fuel depot, a spinning lunar station.",
@@ -1987,7 +1987,7 @@ function field(k){
     <div class="grid">${list.map(card).join("")}</div></section>`;
 }
 const CASEVID={
-  ssz:p=>`<div class="hero vid"><video controls playsinline preload="none" poster="img/ssz-sample-poster.jpg"><source src="assets/video/ssz-sample.mp4" type="video/mp4"></video></div>`,
+  ssz:p=>`<div class="hero vid"><video autoplay muted loop playsinline preload="metadata" poster="img/ssz-7.jpg"><source src="assets/video/ssz-loop.mp4" type="video/mp4"></video></div>`,
   bcon:p=>`<div class="hero vid loop"><video autoplay muted loop playsinline preload="metadata" poster="img/bcon-vinheta-poster.jpg" aria-label="${T("Brazil Conference at Harvard & MIT 2027 opening animation","Vinheta de abertura da Brazil Conference at Harvard & MIT 2027")}"><source src="assets/video/bcon-vinheta.mp4" type="video/mp4"></video></div><figure class="hero"><img src="img/bcon-5.jpg" alt="${T("Group photo at the Brazil Conference at Harvard & MIT","Foto do grupo na Brazil Conference at Harvard & MIT")}" loading="lazy" decoding="async"></figure>`,
   wind:p=>`<div class="hero vid yt"><button type="button" class="ytf" data-yt="hNjRzGMewbI" aria-label="${T("Children of the Wind, full documentary","Filhos do Vento, documentário completo")}"><img src="img/wind-poster-h.jpg" alt=""><span class="ytp"><i>▶</i>${T("Watch the full documentary","Assista ao documentário completo")}</span></button></div>`};
 /* the feed's videos that belong to each case: [file, poster, EN, PT, horizontal] */
