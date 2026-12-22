@@ -22,8 +22,8 @@ html{scroll-padding-top:84px}
 .fecha .pulso{animation:rd-pulso 1.8s ease-out infinite}
 @keyframes rd-giro{to{transform:rotate(360deg)}}@keyframes rd-pulso{from{opacity:.75;transform:scale(1)}to{opacity:0;transform:scale(2.8)}}
 
-.rd-videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 22px}
-.rd-videos figure{max-width:340px}
+.rd-videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:28px 22px}
+.rd-videos figure{max-width:380px}.rd-videos figcaption a{justify-self:start;font-weight:600;font-size:15px}
 .rd-videos video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#131210;border-radius:10px}
 .rd-videos figcaption{margin-top:12px;display:grid;gap:3px}.rd-videos b{font-size:17px;line-height:1.25}.rd-videos figcaption span{font-size:14px;color:var(--ink-3)}
 

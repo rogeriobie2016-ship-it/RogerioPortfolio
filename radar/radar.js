@@ -85,7 +85,11 @@
 
   // Vídeos: a seção só aparece quando dados.js tem algum.
   $("#videos").hidden = !R.videos.length;
-  $("#lista-videos").innerHTML = R.videos.map((v) => `<figure><video controls playsinline preload="none" poster="videos/${esc(v.capa)}" src="videos/${esc(v.arquivo)}"></video><figcaption><b>${esc(v.titulo)}</b><span>${esc(v.data)}</span></figcaption></figure>`).join("");
+  const reel = (v) => `https://www.instagram.com/reel/${encodeURIComponent(v.instagram)}/`;
+  const tocador = (v) => (v.instagram
+    ? `<div class="ig-frame"><iframe src="${reel(v)}embed/" title="${esc(v.titulo)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+    : `<video controls playsinline preload="none" poster="videos/${esc(v.capa)}" src="videos/${esc(v.arquivo)}"></video>`);
+  $("#lista-videos").innerHTML = R.videos.map((v) => `<figure>${tocador(v)}<figcaption><b>${esc(v.titulo)}</b><span>${esc(v.data)}</span>${v.instagram ? `<a href="${reel(v)}" target="_blank" rel="noopener">Ver no Instagram</a>` : ""}</figcaption></figure>`).join("");
 
   // Filtros: só aparece opção que tem item.
   const grupo = (chave, nome, todos, ops) => `<div role="group" aria-label="${nome}">${[["", todos], ...ops].map(([v, t]) => `<button type="button" data-g="${chave}" data-v="${v}" aria-pressed="${v === ""}">${t}</button>`).join("")}</div>`;
