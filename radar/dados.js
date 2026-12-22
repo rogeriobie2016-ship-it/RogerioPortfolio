@@ -8,8 +8,11 @@
 window.RADAR = {
   edicao: "Edição 1, dezembro de 2026",
   conferido: "21 de dezembro de 2026",
-  // Vídeos da série, do mais novo pro mais antigo. Os arquivos ficam em radar/videos/ (tem um LEIA-ME lá).
-  videos: [],
+  // Vídeos da série, do mais novo pro mais antigo. Com "instagram" (o código que vem depois de /reel/ no link), a página
+  // incorpora o reel. Também dá pra usar um arquivo em radar/videos/ (tem um LEIA-ME lá).
+  videos: [
+    { instagram: "DhO7-wQCGQG", titulo: "Oportunidades pra aplicar antes do ano acabar", data: "Edição 1, 21 de dezembro de 2026" },
+  ],
   itens: [
     {
       id: "impa-tech", video: true, logo: "impa-tech", sigla: "IMPA Tech", nome: "IMPA Tech", frente: "olimpiada", nivel: ["graduacao"],

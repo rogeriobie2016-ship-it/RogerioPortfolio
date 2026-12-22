@@ -1,0 +1,36 @@
+/* v24: radar de oportunidades em destaque (menu lateral e home) e vídeos incorporados do Instagram (feed e radar). */
+
+/* ---------- side menu: highlighted item ---------- */
+.x-main a.x-radar{align-items:center;margin:8px 0;padding:12px 14px;border:0;border-radius:14px;background:var(--x-lime);color:#131210}
+.x-main a.x-radar .x-n{color:#131210}
+.x-main a.x-radar svg{margin-left:auto;flex:none}
+.x-main a.x-radar:hover,.x-main a.x-radar[aria-current="page"]{background:#F2F7E6;color:#131210;padding-left:18px}
+
+/* ---------- home band ---------- */
+.radar-band{margin-top:56px}
+.radar-card{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:center;padding:44px 52px;border-radius:22px;background:#294914;color:#F2F7E6;overflow:hidden}
+.radar-card h2{font-size:clamp(40px,5vw,78px);font-family:var(--f-title);font-weight:500;letter-spacing:-.028em;line-height:1}
+.radar-card h2 mark{font-style:italic;padding:0 .12em .02em .06em;border-radius:.06em}
+.radar-card p{margin-top:16px;max-width:40ch;font-size:17px;line-height:1.5}
+.radar-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.radar-acts a{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border:1.5px solid #F2F7E6;border-radius:999px;color:#F2F7E6;font-weight:600;font-size:15.5px;text-decoration:none;transition:background .2s,color .2s}
+.radar-acts a:first-child{background:#B7DE43;border-color:#B7DE43;color:#131210}
+.radar-acts a:hover{background:#F2F7E6;border-color:#F2F7E6;color:#131210}
+.radar-art{display:block;width:min(340px,100%);margin:0 auto}
+.radar-art .r{fill:none;stroke:#B7DE43;stroke-opacity:.6;stroke-dasharray:2 5}
+.radar-art .s{fill:#B7DE43;opacity:.28;animation:radar-spin 10s linear infinite}
+@keyframes radar-spin{to{transform:rotate(360deg)}}
+@media (max-width:760px){.radar-card{grid-template-columns:1fr;padding:32px 24px}.radar-art{width:min(240px,100%)}}
+
+/* ---------- Instagram embeds: vertical reels show at 4:5 (--m sets another ratio), plus Instagram's own header and footer ---------- */
+.ig-frame{position:relative;padding-top:calc(var(--m,125%) + 212px);border-radius:10px;overflow:hidden;background:#fff}
+.ig-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ig-sec{padding-block:10px 64px}
+.ig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),380px));gap:36px 32px;align-items:start}
+.ig-item figcaption{margin-top:14px;display:grid;gap:4px;justify-items:start}
+.ig-item b{font-size:18px;line-height:1.25}
+.ig-item small{font-size:14px;color:var(--ink-3)}
+.ig-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
+.ig-links a{font-weight:600;font-size:15px}
+@media (prefers-reduced-motion:reduce){.radar-art .s{animation:none}}
+.radar-band,.ig-sec{scroll-margin-top:84px}
