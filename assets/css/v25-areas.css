@@ -1,0 +1,67 @@
+/* Rogério Bié · v2.5 · one page per field: the lighter home, the field pages, the people page and the project index. Loads last. */
+
+/* ---------- home: the reel no longer holds the scroll ---------- */
+.reel{height:auto}
+.reel-stick{position:static;height:auto}
+.reel-frame{--p:1!important}
+.intro{padding-block:clamp(72px,8vw,120px)}
+
+/* ---------- home: the work, by field ---------- */
+.area-work{padding-top:clamp(24px,3vw,44px)}
+.frows{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.frows li{border-bottom:1px solid var(--rule)}
+.frow{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr) 168px 20px;gap:12px 36px;align-items:center;padding:20px 0;text-decoration:none;color:inherit}
+.frow b{font-size:clamp(32px,4vw,62px);justify-self:start;padding:0 .12em .04em 0;border-radius:.06em;transition:background .2s,color .2s,padding .25s}
+.frow p{margin:0;max-width:44ch;font-size:15.5px;line-height:1.45;color:var(--ink-2)}
+.frow img{width:168px;height:104px;object-fit:cover;border-radius:8px}
+.frow svg{transition:transform .25s}
+.frow:hover b,.frow:focus-visible b{background:var(--c);color:var(--on);font-style:italic;padding-left:.1em}
+.frow:hover svg{transform:translateX(5px)}
+.sel-strip{margin-block:clamp(20px,3vw,40px) clamp(48px,6vw,88px)}
+
+/* ---------- field pages ---------- */
+.area-head{padding-block:22px 0}
+.area-head h1{margin-top:clamp(30px,4vw,56px)}
+.area-head .more{margin-top:20px}
+.v19 .field-chips .fchip[aria-current]{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:7px}
+.x-fields a[aria-current]{background:#F2F7E6;color:#131210}
+.numbers.n2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(36px,4vw,60px)}
+.feature-media>img{width:100%;height:100%;object-fit:cover}
+.feature-stills .st{position:relative;display:block;aspect-ratio:1;border-radius:8px;overflow:hidden}
+.feature-stills .st img{position:relative;height:100%}
+.g-area{grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 32px;margin-top:52px}
+.area-next{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 28px;padding-block:30px 72px;text-decoration:none;color:inherit}
+.area-next::before{content:"";flex:0 0 100%;border-top:1.5px solid var(--ink);margin-bottom:22px}
+.area-next .mono{color:var(--ink-3)}
+.area-next b{font-size:clamp(38px,5vw,76px)}
+.area-next svg{width:26px;height:26px;margin-left:auto;transition:transform .25s}
+.area-next:hover svg{transform:translateX(8px)}
+
+/* ---------- work: every project as one light list ---------- */
+.pindex{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.pindex li{border-bottom:1px solid var(--rule)}
+.pindex a{display:grid;grid-template-columns:110px minmax(0,7fr) minmax(0,5fr);gap:6px 28px;align-items:baseline;padding:13px 0;text-decoration:none;color:inherit;transition:background .2s,padding .25s}
+.pindex a:hover{background:var(--card);padding-inline:12px}
+.pindex .mono{color:var(--ink-3)}
+.pindex b{font-family:var(--f-display);font-weight:700;font-size:18px;line-height:1.25;letter-spacing:-.015em}
+.pi-f{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:13.5px;color:var(--ink-2)}
+.pi-f i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.pi-f span+i{margin-left:9px}
+
+@media (max-width:900px){
+  .frow{grid-template-columns:minmax(0,1fr) 120px;gap:8px 20px}
+  .frow img{width:120px;height:84px;grid-column:2;grid-row:1/3}
+  .frow p{grid-column:1}
+  .frow svg{display:none}
+  .g-area{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .numbers.n2,.g-area{grid-template-columns:1fr}
+  .frow img{width:92px;height:92px}
+  .frow{grid-template-columns:minmax(0,1fr) 92px}
+  .frow p{font-size:14.5px}
+  .area-next{padding-bottom:48px}
+  .area-next .mono{flex:0 0 100%}
+  .pindex a{grid-template-columns:1fr;gap:4px;padding:14px 0}
+}
+#work{scroll-margin-top:72px}
