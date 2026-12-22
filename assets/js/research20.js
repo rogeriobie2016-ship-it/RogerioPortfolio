@@ -14,6 +14,15 @@ const tabs=$$(".rs-tabs [role=tab]"),faces=$$(".rs-face");
 tabs.forEach(t=>t.addEventListener("click",()=>{tabs.forEach(x=>x.setAttribute("aria-selected",String(x===t)));faces.forEach(f=>f.classList.toggle("on",f.dataset.k===t.dataset.k))}));
 const tl=$(".rs-tabs");if(tl)tl.addEventListener("keydown",e=>{const i=tabs.findIndex(t=>t.getAttribute("aria-selected")==="true");if(e.key==="ArrowRight"){tabs[(i+1)%tabs.length].click();tabs[(i+1)%tabs.length].focus()}if(e.key==="ArrowLeft"){tabs[(i-1+tabs.length)%tabs.length].click();tabs[(i-1+tabs.length)%tabs.length].focus()}});
 
+/* pluriverse: one world / many worlds. Opens as one world and splits the first time it is seen */
+const sky=$("#rsSky");
+if(sky){
+  const btns=$$(".rs-skyctl button",sky);let touched=false;
+  const set=w=>{sky.classList.toggle("many",w==="many");btns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.w===w)))};
+  btns.forEach(b=>b.addEventListener("click",()=>{touched=true;set(b.dataset.w)}));
+  if(!reduce&&"IntersectionObserver" in window){set("one");const so=new IntersectionObserver(es=>{if(es[0].isIntersecting){so.disconnect();setTimeout(()=>{if(!touched)set("many")},1100)}},{threshold:.5});so.observe(sky)}
+}
+
 /* map pins */
 const tip=$("#rsMapTip");
 $$(".rs-pin").forEach(p=>{const on=()=>{$$(".rs-pin").forEach(x=>x.classList.toggle("on",x===p));if(tip)tip.textContent=p.dataset.tip};p.addEventListener("click",on);p.addEventListener("mouseenter",on);p.setAttribute("tabindex","0");p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();on()}})});
