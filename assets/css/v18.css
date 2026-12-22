@@ -192,6 +192,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .card{position:relative;display:flex;flex-direction:column;gap:14px;min-width:0}
 .card-link{position:absolute;inset:0;z-index:3;border-radius:12px}
 .card-body{display:flex;flex-direction:column;gap:7px}
+.play{position:relative;z-index:4;align-self:flex-start;display:inline-flex;gap:8px;margin-top:6px;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--paper);font-family:var(--f-display);font-weight:700;font-size:14px;text-decoration:none}
+.play:hover{background:var(--red);color:var(--on-red)}
 .card h3{font-family:var(--f-display);font-weight:800;font-size:clamp(23px,2vw,30px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
 .card.sm h3{font-size:20px;letter-spacing:-.025em}
 .card.sm .desc{font-size:15px}
