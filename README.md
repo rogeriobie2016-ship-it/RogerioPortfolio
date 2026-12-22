@@ -7,7 +7,9 @@ Static portfolio site (HTML, CSS, JS), hosted on GitHub Pages.
 ```
 index.html      home
 about.html      about
-work.html       work
+work.html       index of every project
+xr.html, documentary.html, journalism.html, social.html, impact.html   one page per field
+people.html     people and organizations
 cases.html      case studies
 research.html   research
 press.html      press
