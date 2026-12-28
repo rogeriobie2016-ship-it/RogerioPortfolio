@@ -34,3 +34,7 @@
 .ig-links a{font-weight:600;font-size:15px}
 @media (prefers-reduced-motion:reduce){.radar-art .s{animation:none}}
 .radar-band,.ig-sec{scroll-margin-top:84px}
+.ig-sub{margin-top:56px}
+.cig{margin-top:clamp(40px,6vw,72px)}
+.cig .ig-item{margin:0}
+.cig .ig-grid{margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:32px 24px}
